@@ -1,0 +1,58 @@
+{
+  "toronto": {
+    "id": "toronto",
+    "name": "Toronto",
+    "center": [
+      43.6532,
+      -79.3832
+    ],
+    "zoom": 11,
+    "modes": [
+      "Bus",
+      "LRT",
+      "Subway",
+      "Streetcar",
+      "Regional Rail"
+    ],
+    "theme_color": "#0055a5",
+    "transit_layers": [
+      {
+        "id": "rapid_transit",
+        "name": "Subway & LRT",
+        "description": "TTC Lines 1, 2, 4, 5 and 6",
+        "url": "https://gis.toronto.ca/arcgis/rest/services/cot_geospatial7/FeatureServer/11/query?where=1%3D1&outFields=ROUTE_ID,ROUTE_SHORT_NAME,ROUTE_LONG_NAME,ROUTE_COLOR,ROUTE_TYPE,ROUTE_URL&f=geojson",
+        "default_visible": true,
+        "style": {
+          "weight": 5,
+          "opacity": 0.95
+        },
+        "fallback_color": "#0055a5"
+      },
+      {
+        "id": "streetcar",
+        "name": "Streetcar",
+        "description": "Existing TTC streetcar routes",
+        "url": "https://gis.toronto.ca/arcgis/rest/services/cot_geospatial7/FeatureServer/12/query?where=1%3D1&outFields=ROUTE_ID,ROUTE_SHORT_NAME,ROUTE_LONG_NAME,ROUTE_COLOR,ROUTE_TYPE,ROUTE_URL&f=geojson",
+        "default_visible": true,
+        "style": {
+          "weight": 3.5,
+          "opacity": 0.8
+        },
+        "fallback_color": "#c62828"
+      },
+      {
+        "id": "bus",
+        "name": "Bus",
+        "description": "Existing TTC bus routes",
+        "url": "https://gis.toronto.ca/arcgis/rest/services/cot_geospatial7/FeatureServer/10/query?where=1%3D1&outFields=ROUTE_ID,ROUTE_SHORT_NAME,ROUTE_LONG_NAME,ROUTE_COLOR,ROUTE_TYPE,ROUTE_URL&f=geojson",
+        "default_visible": false,
+        "style": {
+          "weight": 2.25,
+          "opacity": 0.45,
+          "dashArray": "6 4"
+        },
+        "fallback_color": "#ed1c24"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sample Line 1 Spine",
+        "mode": "Subway"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-79.4065, 43.7001],
+          [-79.3985, 43.6671],
+          [-79.3871, 43.6487],
+          [-79.3807, 43.6426]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sample Waterfront East-West",
+        "mode": "Streetcar"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-79.4231, 43.6388],
+          [-79.3970, 43.6395],
+          [-79.3770, 43.6400],
+          [-79.3500, 43.6415]
+        ]
+      }
+    }
+  ]
+}

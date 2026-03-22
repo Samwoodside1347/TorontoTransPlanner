@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toronto Transit Planner</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <main class="map-stage">
+      <div id="map"></div>
+
+      <aside class="control-panel">
+        <div class="brand-card ui-block">
+          <div>
+            <p class="eyebrow">Toronto network sandbox</p>
+            <h1>Transit Planner</h1>
+          </div>
+          <p class="subtext">Sketch new routes on top of the live TTC network without leaving Toronto scope.</p>
+        </div>
+
+        <div class="ui-block compact-grid">
+          <div class="field-row">
+            <label for="citySelect">City</label>
+            <select id="citySelect"></select>
+          </div>
+          <div class="field-row">
+            <label for="modeSelect">Mode</label>
+            <select id="modeSelect"></select>
+          </div>
+        </div>
+
+        <div class="ui-block action-panel">
+          <div class="panel-heading">
+            <h2>Build</h2>
+            <span class="pill">Draw-first</span>
+          </div>
+          <div class="button-grid">
+            <button id="drawRouteBtn">Draw Route</button>
+            <button id="addStopBtn" class="secondary">Add Stops</button>
+            <button id="clearBtn" class="ghost">Clear Map</button>
+          </div>
+          <p class="hint-text">Draw a corridor. Then switch on stop mode and click stations onto the map.</p>
+        </div>
+
+        <div class="ui-block">
+          <div class="panel-heading">
+            <h2>Existing TTC network</h2>
+            <span class="pill neutral">Layers</span>
+          </div>
+          <div id="transitLayerToggles" class="layer-toggles"></div>
+          <div id="transitLayerStatus" class="status-text"></div>
+        </div>
+
+        <div class="ui-block">
+          <div class="panel-heading">
+            <h2>Scenario</h2>
+            <span class="pill accent">Save</span>
+          </div>
+          <div class="field-row">
+            <label for="scenarioName">Scenario name</label>
+            <input type="text" id="scenarioName" placeholder="Toronto Crosstown North" />
+          </div>
+          <button id="saveScenarioBtn">Save Scenario</button>
+        </div>
+
+        <div class="two-up-grid">
+          <div class="ui-block metric-card">
+            <span class="metric-label">Route length</span>
+            <strong id="routeLength">0.00 km</strong>
+          </div>
+          <div class="ui-block metric-card">
+            <span class="metric-label">Stops</span>
+            <strong id="stopCount">0</strong>
+          </div>
+          <div class="ui-block metric-card wide">
+            <span class="metric-label">Average spacing</span>
+            <strong id="stopSpacing">0.00 km</strong>
+          </div>
+        </div>
+
+        <div class="ui-block scenario-panel">
+          <div class="panel-heading">
+            <h2>Saved Scenarios</h2>
+            <span class="pill neutral">Local</span>
+          </div>
+          <div id="scenarioList" class="scenario-list"></div>
+        </div>
+      </aside>
+
+      <div class="map-legend ui-block">
+        <div class="panel-heading small">
+          <h2>Map Guide</h2>
+        </div>
+        <div class="legend-row"><span class="swatch route"></span><span>Proposed route</span></div>
+        <div class="legend-row"><span class="swatch stop"></span><span>Added stop</span></div>
+        <div class="legend-row"><span class="swatch subway"></span><span>Subway / LRT</span></div>
+        <div class="legend-row"><span class="swatch streetcar"></span><span>Streetcar</span></div>
+        <div class="legend-row"><span class="swatch bus"></span><span>Bus</span></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+  <script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
